@@ -6,8 +6,11 @@
 export const KAKAO_CHANNEL = "https://pf.kakao.com/_taxcWX";
 export const KAKAO_CHANNEL_CHAT = `${KAKAO_CHANNEL}/chat`;
 
+/** 전문가 WEB 로그인 (환경 변수가 비어 있을 때 기본값) */
+export const EXPERT_WEB_LOGIN = "https://expert.fity.co.kr/login";
+
 export const LINKS = {
-  expertLogin: process.env.NEXT_PUBLIC_EXPERT_WEB_LOGIN_URL ?? "",
+  expertLogin: process.env.NEXT_PUBLIC_EXPERT_WEB_LOGIN_URL || EXPERT_WEB_LOGIN,
   ios: process.env.NEXT_PUBLIC_IOS_APP_STORE_URL ?? "",
   android: process.env.NEXT_PUBLIC_ANDROID_PLAY_STORE_URL ?? "",
   appSmart: process.env.NEXT_PUBLIC_APP_SMART_URL ?? "",
