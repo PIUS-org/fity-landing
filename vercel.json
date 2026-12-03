@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/naver244dc9a9fbb5239aefb0a6becf6f30fb.html",
+      "destination": "/naver244dc9a9fbb5239aefb0a6becf6f30fb/"
+    }
+  ]
+}
