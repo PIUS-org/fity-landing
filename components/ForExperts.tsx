@@ -6,8 +6,8 @@ export default function ForExperts() {
         <div className="wrap grid">
           <div className="pro-copy">
             <p className="eyebrow">For Experts</p>
-            <h2 className="h2" id="pro-title">뷰티 전문가라면,<br />FITY에서 고객을 만나세요.</h2>
-            <p className="body">퍼스널컬러, 헤어, 메이크업, 이미지 · 스타일링 컨설팅을 하는 사업자라면 가입 신청할 수 있어요. 심사를 통과하면 바로 활동할 수 있어요.</p>
+            <h2 className="h2" id="pro-title">당신의 전문성을 필요로 하는<br />고객을 만나세요.</h2>
+            <p className="body">퍼스널컬러, 헤어, 메이크업, 체형·골격, 패션·스타일링 컨설팅을 하는 사업자라면 FITY에서 온라인 컨설팅을 판매해 보세요. 입점 심사를 통과하면 활동할 수 있어요.</p>
             <SmartLink kind="expert" loc="experts_section" className="btn">전문가 로그인 · 가입</SmartLink>
           </div>
           <ol className="pro-items">

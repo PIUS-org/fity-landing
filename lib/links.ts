@@ -6,12 +6,15 @@
 export const KAKAO_CHANNEL = "https://pf.kakao.com/_taxcWX";
 export const KAKAO_CHANNEL_CHAT = `${KAKAO_CHANNEL}/chat`;
 
+/** iOS App Store (환경 변수가 비어 있을 때 기본값). Android는 출시 전이라 비워 두면 '준비 중' 안내 */
+export const APP_STORE_IOS = "https://apps.apple.com/kr/app/fity-find-your-fit/id6829614238";
+
 /** 전문가 WEB 로그인 (환경 변수가 비어 있을 때 기본값) */
 export const EXPERT_WEB_LOGIN = "https://expert.fity.co.kr/login";
 
 export const LINKS = {
   expertLogin: process.env.NEXT_PUBLIC_EXPERT_WEB_LOGIN_URL || EXPERT_WEB_LOGIN,
-  ios: process.env.NEXT_PUBLIC_IOS_APP_STORE_URL ?? "",
+  ios: process.env.NEXT_PUBLIC_IOS_APP_STORE_URL || APP_STORE_IOS,
   android: process.env.NEXT_PUBLIC_ANDROID_PLAY_STORE_URL ?? "",
   appSmart: process.env.NEXT_PUBLIC_APP_SMART_URL ?? "",
   site: process.env.SITE_URL ?? "",

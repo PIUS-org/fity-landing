@@ -36,7 +36,7 @@ export default function JsonLd() {
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
-      mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a.replace(/\n\n/g, " ") } })),
+      mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a.replace(/\n\n/g, " ") + (f.more ? ` 자세한 내용은 ${f.more.label}을 참고해 주세요.` : "") } })),
     },
   ];
   return (

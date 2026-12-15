@@ -19,7 +19,7 @@ export default function Platform() {
               <span className="no">01</span>
               <h3>직접 고르기</h3>
               <p className="body">원하는 분야가 정해져 있다면, 전문가들의 컨설팅을 비교하고 마음에 드는 걸 바로 골라요.</p>
-              <ul className="way-tags"><li>가격 · 작업 기간 비교</li><li>포트폴리오 · 후기 확인</li><li>보낼 사진 미리 확인</li></ul>
+              <ul className="way-tags"><li>가격 · 작업 기간 비교</li><li>포트폴리오 · 후기 확인</li><li>필요한 사진과 제공 결과물 확인</li></ul>
             </article>
             <article className="way">
               <div className="way-vis">
@@ -28,15 +28,15 @@ export default function Platform() {
               </div>
               <span className="no">02</span>
               <h3>핏 요청으로 제안받기</h3>
-              <p className="body">뭘 받아야 할지 모르겠다면 고민을 '핏 요청'으로 올려요. 그 분야 전문가들이 나에게 맞는 컨설팅을 골라 제안해요.</p>
-              <ul className="way-tags"><li>고민과 사진 1장이면 시작</li><li>여러 전문가의 제안 비교</li><li>공개할 사진은 내가 선택</li></ul>
+              <p className="body">어떤 컨설팅이 필요한지 모르겠다면 고민을 '핏 요청'으로 올려요. 내 고민에 맞는 전문가의 제안을 받을 수 있어요.</p>
+              <ul className="way-tags"><li>고민과 사진 1장이면 시작</li><li>도착한 제안을 비교하고 선택</li><li>공개할 사진은 내가 선택</li></ul>
             </article>
           </div>
           <div className="grid sides">
             <div className="side">
               <p className="eyebrow">For you</p>
               <h3>컨설팅을 받고 싶다면</h3>
-              <ul><li>전문가를 비교하고 직접 골라요</li><li>고민을 올리고 제안을 받아요</li><li>사진을 보내고 결과물을 앱으로 받아요</li></ul>
+              <ul><li>전문가를 비교하고 직접 골라요</li><li>핏노트를 등록하고 필요한 사진만 보내요</li><li>컨설팅 결과를 보관하고 필요할 때 다시 확인해요</li></ul>
             </div>
             <div className="side">
               <p className="eyebrow">For experts</p>

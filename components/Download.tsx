@@ -7,8 +7,8 @@ export default function Download() {
         <div className="wrap grid dl-grid">
           <div className="dl-copy">
             <p className="eyebrow">Download FITY</p>
-            <h2 className="h2" id="dl-title">나에게 맞는 전문가,<br />지금 FITY에서 찾아보세요.</h2>
-            <p className="body">카카오 · 구글 · 애플 계정으로 바로 가입하고, 첫 고민부터 올려 보세요.</p>
+            <h2 className="h2" id="dl-title">나에게 어울리는 스타일,<br />지금 찾아보세요.</h2>
+            <p className="body">전문가와 함께 알아가는 나만의 컬러와 스타일. FITY에서 시작해 보세요.</p>
             <StoreButtons loc="download" />
             <QrBlock />
           </div>

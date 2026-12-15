@@ -6,11 +6,11 @@ export default function Hero() {
         <div className="wrap">
           <div className="grid hero-top">
             <div className="hero-title">
-              <p className="eyebrow ko">온라인 뷰티 컨설팅 플랫폼</p>
+              <p className="eyebrow ko">1:1 뷰티·스타일 컨설팅 플랫폼</p>
               <h1 id="hero-title">나에게 맞는 뷰티 전문가,<br />FITY에서 만나요.</h1>
             </div>
             <div className="hero-side">
-              <p className="body">퍼스널컬러 진단, 얼굴형 헤어, 메이크업, 골격 · 스타일링까지. 전문가를 직접 고르거나, 고민을 올리고 제안을 받아보세요. 사진 몇 장이면 충분해요.</p>
+              <p className="body">퍼스널컬러부터 헤어, 메이크업, 체형·골격, 패션·스타일링까지. 전문가가 직접 분석하는 나만의 맞춤 컨설팅을 받아보세요.</p>
               <div className="hero-cta">
                 <SmartLink kind="smart" loc="hero" className="btn btn-ink">앱 다운로드</SmartLink>
                 <a className="btn btn-line" href="#platform">어떻게 이용하나요?</a>

@@ -160,6 +160,7 @@ h1,h2,h3{text-wrap:balance}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{padding:0 0 24px;font-size:15px;line-height:1.75;color:var(--sub);max-width:36em}
 .faq details p:not(:last-child){padding-bottom:10px}
+.faq details p a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- Download ---------- */
 .dl-grid{align-items:center;row-gap:48px}
@@ -304,7 +305,8 @@ h1,h2,h3{text-wrap:balance}
 .safe span{font-size:15px;line-height:24px;color:var(--sub)}
 .field h3 small{display:block;font-size:13px;line-height:20px;font-weight:500;color:var(--sub);margin-top:2px}
 .field .for{font-size:13px;line-height:20px;color:var(--ink)}
-.c-cta{margin-top:56px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding-top:32px;border-top:1px solid var(--line)}
+.c-note{margin-top:32px;font-size:13px;line-height:20px;color:var(--sub)}
+.c-cta{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding-top:32px;border-top:1px solid var(--line)}
 .c-cta p{font-size:16px;line-height:24px;font-weight:600;margin-right:auto}
 .pro-band{background:var(--ink);color:var(--on-ink)}
 .pro-band .eyebrow{color:rgba(255,255,255,.6)}
