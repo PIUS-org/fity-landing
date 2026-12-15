@@ -8,7 +8,7 @@ export default function Download() {
           <div className="dl-copy">
             <p className="eyebrow">Download FITY</p>
             <h2 className="h2" id="dl-title">나에게 맞는 전문가,<br />지금 FITY에서 찾아보세요.</h2>
-            <p className="body">카카오 · 네이버 · 구글 계정으로 바로 가입하고, 첫 고민부터 올려 보세요.</p>
+            <p className="body">카카오 · 구글 · 애플 계정으로 바로 가입하고, 첫 고민부터 올려 보세요.</p>
             <StoreButtons loc="download" />
             <QrBlock />
           </div>

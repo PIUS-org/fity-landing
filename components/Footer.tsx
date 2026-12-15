@@ -30,7 +30,7 @@ export default function Footer() {
             {LINKS.csEmail && (<><span className="sep">|</span><span>이메일 {LINKS.csEmail}</span></>)}
           </div>
           <div style={{ marginTop: "8px" }}>
-            FITY는 통신판매중개자로서 거래 당사자가 아니며, 전문가가 등록한 상품 정보와 거래에 대한 책임은 각 전문가에게 있습니다.
+            FITY는 피우스(PIUS)가 운영하는 통신판매중개 서비스로, 개별 컨설팅의 판매 당사자는 해당 전문가입니다. 피우스는 결제, 취소, 환불, 거래 관리 및 소비자 보호에 관한 책임을 이행합니다.
           </div>
         </address>
         <div className="ftr-legal"><span>© 2026 PIUS. All rights reserved.</span><span className="eyebrow">Find your fit</span></div>

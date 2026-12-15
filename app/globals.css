@@ -159,6 +159,7 @@ h1,h2,h3{text-wrap:balance}
 .faq summary::after{content:"";flex:none;width:12px;height:12px;background:linear-gradient(var(--ink),var(--ink)) center/12px 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 12px no-repeat;transition:transform .25s}
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq details p{padding:0 0 24px;font-size:15px;line-height:1.75;color:var(--sub);max-width:36em}
+.faq details p:not(:last-child){padding-bottom:10px}
 
 /* ---------- Download ---------- */
 .dl-grid{align-items:center;row-gap:48px}
