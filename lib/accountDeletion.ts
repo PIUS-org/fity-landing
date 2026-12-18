@@ -39,19 +39,97 @@ export const PROVIDER_LABEL: Record<Provider, string> = { kakao: "카카오", go
 export const API_BASE = process.env.NEXT_PUBLIC_ACCOUNT_API_BASE ?? "";
 export const isApiConfigured = API_BASE !== "";
 
-/* ---------- 실제 API (API 세션에서 구현) ---------- */
+/* ---------- 실제 API ---------- */
+/*
+ * 서버 : {API_BASE}/public/account-deletion (FITY API, AccountDeletionController)
+ * - verify : 팝업으로 /verify/start 를 연다. 서버가 본인확인 세션 쿠키(httpOnly · Secure · SameSite=Lax)를 발급하고 KCP 인증창을 띄운 뒤,
+ *            결과 페이지가 opener.postMessage({ type: "fity-del", ok, reason }) 를 보낸다 (개인정보 없음).
+ *            API 주소의 origin + 우리가 연 팝업에서 온 메시지만 받는다. 메시지 없이 창이 닫히면 /status 로 한 번 확인한다
+ *            (인증창 쪽 보안 헤더로 opener 연결이 끊긴 경우 대비).
+ * - lookup · submit : 쿠키로만 인증 (credentials: "include"). 토큰은 이 코드가 보거나 저장하지 않는다.
+ *   CSRF 대책으로 X-Fity-Csrf 헤더를 붙인다 (서버가 헤더 + Origin 을 확인).
+ */
+const DEL_PATH = "/public/account-deletion";
+const VERIFY_TIMEOUT_MS = 10 * 60 * 1000;
+const MESSAGE_TYPE = "fity-del";
+
+function apiOrigin(): string | null {
+  try {
+    return new URL(API_BASE).origin;
+  } catch {
+    return null;
+  }
+}
+
+/** 화면이 알아야 하는 실패만 오류로 던진다 (화면은 오류면 다시 시도 안내) */
+async function postJson<T>(path: string): Promise<T> {
+  const res = await fetch(`${API_BASE}${DEL_PATH}${path}`, {
+    method: "POST",
+    credentials: "include",
+    cache: "no-store",
+    headers: { "X-Fity-Csrf": "1" },
+  });
+  if (!res.ok) throw new Error(`account-deletion ${path} ${res.status}`);
+  return (await res.json()) as T;
+}
+
 export const httpApi: AccountDeletionApi = {
-  async verify() {
-    // TODO(API): KCP 본인확인 시작 → 팝업 → 콜백 결과 수신(postMessage origin 검증) → { ok } 반환
-    throw new Error("httpApi.verify not implemented");
+  verify() {
+    const origin = apiOrigin();
+    if (!origin) return Promise.resolve({ ok: false, reason: "failed" } as VerifyResult);
+    // 클릭 이벤트 안에서 바로 연다 (await 전에 열어야 팝업 차단을 피함)
+    const url = `${API_BASE}${DEL_PATH}/verify/start?o=${encodeURIComponent(window.location.origin)}`;
+    const w = 480;
+    const h = 720;
+    const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - w) / 2));
+    const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - h) / 2));
+    const popup = window.open(url, "fity-account-deletion", `popup=yes,width=${w},height=${h},left=${left},top=${top}`);
+    if (!popup) return Promise.resolve({ ok: false, reason: "failed" } as VerifyResult);
+
+    return new Promise<VerifyResult>((resolve) => {
+      let finished = false;
+      const finish = (r: VerifyResult) => {
+        if (finished) return;
+        finished = true;
+        window.removeEventListener("message", onMessage);
+        window.clearInterval(watch);
+        window.clearTimeout(timeout);
+        resolve(r);
+      };
+      const onMessage = (e: MessageEvent) => {
+        if (e.origin !== origin || e.source !== popup) return;
+        const d = e.data as { type?: unknown; ok?: unknown; reason?: unknown } | null;
+        if (!d || d.type !== MESSAGE_TYPE || typeof d.ok !== "boolean") return;
+        if (d.ok) finish({ ok: true });
+        else finish({ ok: false, reason: d.reason === "canceled" ? "canceled" : "failed" });
+      };
+      window.addEventListener("message", onMessage);
+      // 결과 메시지 없이 창이 닫히면 : 서버 세션이 본인확인됐는지 한 번 확인 (아니면 사용자가 닫은 것)
+      const watch = window.setInterval(() => {
+        if (!popup.closed || finished) return;
+        window.clearInterval(watch);
+        window.setTimeout(() => {
+          if (finished) return;
+          postJson<{ verified: boolean }>("/status")
+            .then((s) => finish(s.verified ? { ok: true } : { ok: false, reason: "canceled" }))
+            .catch(() => finish({ ok: false, reason: "canceled" }));
+        }, 400);
+      }, 500);
+      const timeout = window.setTimeout(() => {
+        try {
+          popup.close();
+        } catch {
+          /* 이미 닫힘 */
+        }
+        finish({ ok: false, reason: "failed" });
+      }, VERIFY_TIMEOUT_MS);
+    });
   },
   async lookup() {
-    // TODO(API): 본인확인 세션(httpOnly 쿠키, credentials: "include")으로 계정 조회
-    throw new Error("httpApi.lookup not implemented");
+    return postJson<LookupResult>("/lookup");
   },
   async submit() {
-    // TODO(API): 본인확인 세션으로 삭제 요청. 서버에서 세션 · 계정 상태를 다시 검증
-    throw new Error("httpApi.submit not implemented");
+    return postJson<SubmitResult>("/submit");
   },
 };
 
