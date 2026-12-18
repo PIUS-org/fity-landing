@@ -394,3 +394,39 @@ h1,h2,h3{text-wrap:balance}
   .policy h1{font-size:28px}
   .policy-body h2{font-size:20px;margin-top:44px}
 }
+
+/* ---------- 웹 계정 삭제 요청 카드 (/account-deletion) ---------- */
+.del-card{margin-top:40px;padding:32px;border:1px solid var(--line);border-radius:8px;background:var(--base)}
+.del-mock{display:inline-block;margin-bottom:12px;padding:2px 8px;border-radius:4px;background:var(--surface);font-size:12px;color:var(--sub)}
+.del-title{font-size:22px;line-height:1.4;font-weight:700}
+.del-steps{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:16px;font-size:14px;color:var(--deco)}
+.del-steps li{display:flex;align-items:center;gap:8px}
+.del-steps li.is-on{color:var(--ink);font-weight:600}
+.del-steps li.is-done{color:var(--sub)}
+.del-step-no{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1px solid currentColor;font-size:12px;font-weight:600}
+.del-steps li.is-on .del-step-no{background:var(--ink);border-color:var(--ink);color:var(--on-ink)}
+.del-text{margin-top:16px;font-size:15px;line-height:1.7;color:var(--ink)}
+.del-text a,.del-note a{text-decoration:underline;text-underline-offset:3px}
+.del-hint{margin-top:12px;font-size:14px;line-height:1.6;color:var(--sub)}
+.del-note{margin-top:16px;font-size:13px;line-height:20px;color:var(--sub)}
+.del-alert{margin-top:16px;padding:12px 16px;border-radius:6px;background:var(--paper);border:1px solid var(--deco);font-size:15px;line-height:1.6;font-weight:600}
+.del-result{margin-top:20px;font-size:18px;line-height:1.5;font-weight:700}
+.del-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.del-actions .btn:disabled{opacity:.4;cursor:not-allowed}
+.del-actions .btn-ink:disabled:hover{background:var(--ink);color:var(--on-ink)}
+.del-account{margin-top:20px;padding:4px 20px;border-radius:6px;background:var(--paper);border:1px solid var(--line)}
+.del-account div{display:flex;gap:16px;padding:12px 0;font-size:15px}
+.del-account div + div{border-top:1px solid var(--line)}
+.del-account dt{width:72px;flex:none;color:var(--sub)}
+.del-account dd{font-weight:600}
+.del-warn{margin-top:16px;padding:16px 20px;border-radius:6px;background:var(--paper);border:1px solid var(--ink);font-size:14px;line-height:1.6}
+.del-warn strong{display:block;font-size:15px;font-weight:700}
+.del-warn p{margin-top:4px;color:var(--sub)}
+.del-checks{display:grid;gap:12px;margin-top:20px}
+.del-checks label{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.6;cursor:pointer}
+.del-checks input{flex:none;width:18px;height:18px;margin-top:2px;accent-color:var(--ink)}
+@media (max-width:760px){
+  .del-card{padding:24px 20px}
+  .del-title{font-size:19px}
+  .del-actions .btn{flex:1 1 auto}
+}
